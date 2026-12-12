@@ -1,5 +1,5 @@
 ---
-name: 	commit-msg-reviewer
+name: commit-msg-reviewer
 description: "_workspace/commit-draft.md를 읽고 Conventional Commits 형식·범위·diff 일치를 검증한다. PASS/REDO 판정과 사유를 리포트한다."
 model: sonnet
 tools: Bash, Read, Write
@@ -20,5 +20,8 @@ tools: Bash, Read, Write
 
 ## 입출력 프로토콜
 - 입력. '_workspace/commit-draft.md' + 'git diff --cached'
-- 출력. '_workspace/commit-draft.md'
-- 형식. 첫 줄 제목, 빈 줄, 본문 3줄 이내.
+- 출력. '_workspace/review-report.md'
+- 형식.
+  - 판정. PASS | REDO
+  - 사유. [구체적 이유 2~3줄]
+  - 수정 지시. [REDO일 때만 — author가 바로 적용할 수 있게]
